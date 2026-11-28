@@ -141,5 +141,11 @@ JSONデータを処理し、表示する情報を計算する主要な関数が�
 
 ビルドした静的ファイルをCloudflare WorkerのWorker「`tamap`」として配信しています（設定は`wrangler.jsonc`）。
 
+`main`ブランチに変更が入ると、GitHub Actions（`.github/workflows/deploy.yml`）がテストとビルドを行い、自動でデプロイします。テストが失敗した場合はデプロイしません。Actions画面の「Deploy to Cloudflare」から手動で実行することもできます。
+
+自動デプロイには、リポジトリの Settings → Secrets and variables → Actions に`CLOUDFLARE_API_TOKEN`（Cloudflareの「Edit Cloudflare Workers」テンプレートで作成したAPIトークン）を登録しておく必要があります。
+
+手元からデプロイする場合:
+
 1. `npx wrangler login`でCloudflareアカウントにログインします。
 2. `npm run deploy`を実行すると、ビルドしたファイルがアップロードされます。
