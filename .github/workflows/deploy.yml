@@ -1,0 +1,43 @@
+# main に変更が入ったら、テストとビルドを行い Cloudflare Worker「tamap」にデプロイする。
+# 必要な GitHub Secrets:
+#   CLOUDFLARE_API_TOKEN  … 「Edit Cloudflare Workers」テンプレートで作ったAPIトークン
+# アカウントIDは wrangler.jsonc の account_id を使う。
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: ["main"]
+  # Actions 画面から手動でも実行できるようにする
+  workflow_dispatch:
+
+# 連続でマージされたときは、古いデプロイを待たずに最新のものだけを出す
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+
+      - run: npm ci
+
+      # テストが落ちたらデプロイしない
+      - run: npx vitest run
+
+      - run: npm run build
+
+      - name: Deploy
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
