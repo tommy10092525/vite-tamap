@@ -2,18 +2,12 @@
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet';
 import { Link } from 'react-router-dom';
 import { useTheme } from "./theme-provider"
-import { MoonIcon, SunIcon, ShareNetworkIcon, ChatCenteredDotsIcon, InfoIcon, InstagramLogoIcon, ListIcon, GithubLogoIcon } from "@phosphor-icons/react"
+import { MoonIcon, SunIcon, ChatCenteredDotsIcon, InfoIcon, InstagramLogoIcon, ListIcon, GithubLogoIcon } from "@phosphor-icons/react"
 import { cn } from '@/lib/utils';
+import ShareButton from './share-button';
 
 const Menu = () => {
   const { setTheme, theme } = useTheme()
-
-  async function onShareClick() {
-    await navigator.share({
-      title: 'たまっぷ',
-      text: 'https://codemates123.github.io/homepage/tamap.html'
-    });
-  }
 
   const buttonStyles = "flex bg-black shadow-xl mx-10 p-2 border border-zinc-700 rounded-lg text-white text-center hover:underline will-change-auto"
   const googleForm = "https://docs.google.com/forms/d/e/1FAIpQLScPysPRj60-S2v_zmFjrQF6YKlS0Qe200GSO4LnEMsiVbXxYg/viewform"
@@ -40,7 +34,7 @@ const Menu = () => {
             to={googleForm}>
             <ChatCenteredDotsIcon size={24} />
             <p className='mx-auto text-center'>アプリご意見</p></Link>
-          <div className={cn(buttonStyles)} onClick={onShareClick}><ShareNetworkIcon size={24} /><p className='mx-auto text-center'>アプリを共有</p></div>
+          <ShareButton className={cn(buttonStyles)} />
           <a className={cn(buttonStyles)}
             href={homepage}><InfoIcon size={24} /><p className='mx-auto text-center'>CODE MATESとは</p></a>
           <a className={cn(buttonStyles)}
