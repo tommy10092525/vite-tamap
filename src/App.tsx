@@ -3,6 +3,7 @@ import ReactGA from "react-ga4";
 import { useEffect } from "react";
 import Home from "@/pages/home";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
 
 // G-L6HYNTLG6N は gtag.js が404になり計測できないため、動いている旧IDに戻している
 const TRACKING_ID = "G-4F3PMM48SS";
@@ -39,6 +40,7 @@ const App = () => {
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </HashRouter>
+      <Toaster position="top-center" />
     </ThemeProvider>
   );
 };
